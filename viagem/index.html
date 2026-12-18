@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>Expresso 2027 · a sua viagem no INEMA (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-cena="estacao">
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div id="palavra" aria-live="off"><b></b><i></i></div>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header>
+  <div id="linha" aria-hidden="true"><i></i></div>
+  <span class="selo" id="selo" hidden>Data de exemplo</span>
+  <span class="ctrl">
+    <button id="som" aria-pressed="false">Som: não</button>
+    <button id="volta" hidden aria-label="Voltar um mês"><i>◀◀</i><em>Voltar</em></button>
+    <button id="pausa" hidden aria-label="Pausar"><i>❚❚</i><em>Pausar</em></button>
+    <button id="vel" hidden><em>Velocidade: </em><s class="curto">Vel. </s><span id="velT">normal</span></button>
+    <button id="pular" hidden>Pular</button>
+  </span>
+</header>
+
+<section id="estacao" class="t">
+  <h1><span>EXPRESSO</span><span>2027</span></h1>
+  <p class="nome nomeG"></p>
+  <p class="fala">o seu trem chegou.</p>
+  <button class="b chama" id="embarcar">Embarcar com som</button>
+  <button class="l" id="mudo">Embarcar sem som</button>
+</section>
+
+<section id="embarque" class="t faixa"><p>Foi aqui que você embarcou</p><h2 id="mesEmb"></h2><small>Pilha cheia no vagão é o total de hoje. O trilho sobe com os assuntos discutidos.</small><button class="b claro chama" id="partir">Partir</button><small class="dica">Toque na tela para pausar e para seguir.</small></section>
+<section id="ano" class="t faixa"><h2></h2></section>
+<div id="pausado" hidden><b>Pausado</b><span>Toque na tela para seguir</span></div>
+<section id="chegada" class="t"><p>Você chegou à estação de <b id="estNome"></b>. Nos vagões, o total da comunidade.</p><button class="b chama" id="contar">Ver o que chegou com você</button></section>
+
+<section id="bilhete" class="t papel">
+  <div class="tk">
+    <p class="cab"><span>Bilhete</span><span>Expresso 2027</span></p>
+    <div id="p1">
+      <h2>Seu bilhete, por favor.</h2>
+      <p>Toque no que acende os seus olhos. Cada toque é um furo.</p>
+      <div class="abas" role="tablist"><button role="tab" data-a="assuntos" aria-selected="true">Assuntos</button><button role="tab" data-a="grupos" aria-selected="false">Grupos</button></div>
+      <div id="chips"></div>
+      <p class="pq">Vai impresso no seu certificado. Esta é uma demonstração: nada sai deste navegador.</p>
+      <div class="acoes"><button class="b chama" id="p1ok">Seguir viagem</button></div>
+    </div>
+    <div id="p2" hidden>
+      <h2>De que cidade você embarca?</h2>
+      <p>Vai impressa no seu bilhete, se você quiser.</p>
+      <input id="cidade" maxlength="40" autocomplete="address-level2" aria-label="Sua cidade" placeholder="Sua cidade">
+      <div class="acoes"><button class="b" data-v>Pronto</button><button class="l" data-v="0">Prefiro não dizer</button></div>
+    </div>
+    <div id="p3" hidden>
+      <h2>E o que você faz no dia a dia?</h2>
+      <p>Também vai no seu certificado, se você quiser.</p>
+      <div id="prof"></div>
+      <input id="profOutra" maxlength="40" aria-label="Outra profissão" placeholder="Ou escreva aqui">
+      <div class="acoes"><button class="b chama" data-v>Seguir viagem</button><button class="l" data-v="0">Prefiro não dizer</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="totais" class="t"><svg preserveAspectRatio="none" viewBox="0 0 1000 1000" aria-hidden="true"><path/></svg><div><p></p><strong></strong><h2></h2><small></small></div></section>
+
+<section id="juntos" class="t"><p class="chip" id="jDe"></p><h2>Tudo isso chegou com você.</h2><div id="jGrade"></div><small id="jNota">Telegram: estimativa pelo número das mensagens em cada grupo. Uma live em vários canais conta uma vez. Vídeos contados desde março de 2026, com cortes das lives.</small><button class="b chama" id="jSegue">Seguir para o túnel de 2027</button></section>
+
+<section id="tunel" class="t"><h2>O túnel termina em 2027.</h2><button class="b chama" id="virar">Virar o ano</button></section>
+<section id="conta" class="t"><b></b></section>
+
+<canvas id="fogos" aria-hidden="true"></canvas>
+<section id="virada" class="t"><h2>2027</h2><p><b id="nFaisca"></b> faíscas. Uma para cada assunto discutido desde que você chegou.</p></section>
+<section id="escada" class="t"><h2>Até onde você quer chegar em 2027?</h2><div class="linhaAl"><p id="fraseAl" aria-live="polite">Quanto mais alto, mais a IA trabalha por você. Toque em um degrau.</p><button class="b chama" id="escOk" hidden>É lá que eu desço</button></div><div id="degraus"></div></section>
+
+<section id="bonus" class="t dois">
+  <div class="peca"><canvas id="cert" width="1080" height="1350" role="img" aria-label="Seu certificado de trajetória"></canvas></div>
+  <div class="lado">
+    <h2>O bilhete é seu. Virou certificado.</h2>
+    <label>Nome no certificado<input id="cNome" maxlength="32"></label>
+    <label class="arq"><span>Pôr uma foto minha</span><input type="file" id="foto" accept="image/*"></label>
+    <p class="pq">A foto é opcional e fica só nesta tela até você decidir publicar.</p>
+    <div class="acoes"><button class="b" id="baixar">Baixar o certificado</button><button class="b claro chama" id="irPub">Mostrar para a comunidade</button></div>
+    <button class="l" id="semPub">Terminar sem publicar</button>
+  </div>
+</section>
+
+<section id="publicar" class="t dois">
+  <div class="peca"><img id="previa" alt="Prévia do que será publicado"></div>
+  <div class="lado">
+    <h2>É isto que vai aparecer. Você aprova?</h2>
+    <fieldset><legend>Onde mostrar</legend>
+      <label class="ck"><input type="checkbox" id="oTg"> Grupo do INEMA no Telegram</label>
+      <label class="ck"><input type="checkbox" id="oCl"> Mural de viajantes no INEMA.CLUB</label></fieldset>
+    <fieldset><legend>O que aparece</legend>
+      <label class="ck" id="lFoto"><input type="checkbox" id="vFoto" checked> Minha foto</label>
+      <label class="ck" id="lDados"><input type="checkbox" id="vDados" checked> Cidade e profissão</label>
+      <label class="ck" id="lInt"><input type="checkbox" id="vInt" checked> Meus furos</label>
+      <label class="ck" id="lAl"><input type="checkbox" id="vAl" checked> Minha meta para 2027</label></fieldset>
+    <div class="acoes"><button class="b chama" id="aprovo" disabled>Eu aprovo</button><button class="b claro" id="corrigir">Voltar e corrigir</button></div>
+    <button class="l" id="naoPub">Agora não</button>
+    <p class="pq">Você pode pedir para tirar quando quiser.</p>
+  </div>
+</section>
+
+<section id="projetos" class="t dois">
+  <div class="lado conv"><p class="chip">Antes da próxima parada</p><h2>O que você construiu?</h2><p>Um site, um agente, um curso, uma automação para um cliente. Conte um projeto seu: a gente fica feliz em saber e quer divulgar.</p></div>
+  <div class="lado">
+    <fieldset id="projLista"><legend>Seu projeto</legend>
+      <div class="proj"><input id="pj1" maxlength="60" placeholder="Nome do projeto" aria-label="Nome do projeto"><input id="pl1" maxlength="200" placeholder="Link (opcional)" aria-label="Link do projeto"></div>
+    </fieldset>
+    <label class="ck"><input type="checkbox" id="divulgar"> Podem divulgar com o meu nome</label>
+    <div class="acoes"><button class="b chama" id="projOk">Contar o que construí</button></div>
+    <button class="l" id="projPula">Pular esta parte</button>
+    <p class="pq">Demonstração: nada é gravado nem divulgado.</p>
+  </div>
+</section>
+
+<section id="fim" class="t">
+  <p class="chip">Próxima parada: <b id="fimAl">2027</b> <span id="fimMsg"></span></p>
+  <p class="envio" id="fimEnvio" hidden aria-live="polite"></p>
+  <h2>Em 2027, a gente sobe junto.</h2>
+  <ol id="planos">
+    <li style="--c:#E32D32"><b>CONSTRUIR</b><span>A gente ajuda você a construir mais.</span></li>
+    <li style="--c:#FFBF24;--t:#141833"><b>APRENDER</b><span>Recursos avançados para subir os próximos degraus.</span></li>
+    <li style="--c:#0b7a5b"><b>CERTIFICAR</b><span>Faça a sua certificação.</span></li>
+    <li style="--c:#2446D8"><b>PARCERIAS</b><span>Backlinks de parceria para os seus projetos e clientes.</span></li>
+  </ol>
+  <p class="fimNota">A certificação e as parcerias já estão no ar. Em breve a gente entra em contato para fazer isso com você.</p>
+  <a class="b chama" href="https://www.inema.pro/" target="_blank" rel="noopener">Continuar a viagem no inema.pro</a><div class="acoes"><button class="l" id="baixar2">Baixar o certificado</button><button class="l" id="voltaCert">Voltar ao certificado</button><button class="l" id="reenvia" hidden>Tentar enviar de novo</button><button class="l" id="deNovo">Viajar de novo</button></div></section>
+
+<small id="versao" aria-hidden="true">demonstração · v2.7.2</small>
+<script>window.PESSOA={"nome": "Viajante", "entrada": "2024-07", "demo": true};</script>
+<script src="dados.js"></script>
+<script src="expresso.js"></script>
+</body>
+</html>
