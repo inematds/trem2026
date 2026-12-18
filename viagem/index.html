@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<style>.convite{font-size:clamp(18px,1.6vw,22px);font-weight:600;max-width:34ch;margin:0 0 6px}</style>
 </head>
 <body data-cena="estacao">
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -81,12 +82,19 @@
 <section id="bonus" class="t dois">
   <div class="peca"><canvas id="cert" width="1080" height="1350" role="img" aria-label="Seu certificado de trajetória"></canvas></div>
   <div class="lado">
+    <h2>Quer participar desta caminhada?</h2>
+    <p class="convite">No INEMA.PRO você faz a sua viagem de verdade: os cursos, os projetos prontos para usar, a comunidade e o seu certificado com o seu nome.</p>
+    <div class="acoes"><a class="b chama" href="https://www.inema.pro/" target="_top" rel="noopener">Participar do INEMA.PRO</a></div>
+    <p class="pq">Esta foi uma demonstração: nada foi gravado nem publicado.</p>
+    <div hidden>
     <h2>O bilhete é seu. Virou certificado.</h2>
     <label>Nome no certificado<input id="cNome" maxlength="32"></label>
     <label class="arq"><span>Pôr uma foto minha</span><input type="file" id="foto" accept="image/*"></label>
     <p class="pq">A foto é opcional e fica só nesta tela até você decidir publicar.</p>
     <div class="acoes"><button class="b" id="baixar">Baixar o certificado</button><button class="b claro chama" id="irPub">Mostrar para a comunidade</button></div>
     <button class="l" id="semPub">Terminar sem publicar</button>
+  </div>
+
   </div>
 </section>
 
