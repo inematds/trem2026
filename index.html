@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expresso 2027 · Mural da comunidade INEMA</title>
+<meta name="description" content="Quem embarcou no Expresso 2027 do INEMA: certificados, cidades e o que cada membro construiu com IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--card:#15151c;--line:#2a2a35;--tx:#ececf1;--mut:#a3a3b2;--am:#FACC15;--am-tx:#1a1206}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--am)}.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+.chip{display:inline-block;font:600 .75rem/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--am);border:1px solid var(--am);border-radius:999px;padding:7px 12px}
+h1{font:800 clamp(34px,5.4vw,64px)/1.05 Sora,sans-serif;margin:18px 0 14px}h1 b{color:var(--am)}
+.lead{max-width:66ch;color:var(--mut);font-size:1.1rem;margin:0}
+.conta{margin:22px 0 0;font-weight:600}
+main{padding:36px 0 56px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000;cursor:zoom-in}
+.c .i{padding:16px 18px 18px}.c h2{font:600 1.25rem/1.2 Sora,sans-serif;margin:0 0 4px}
+.c .l{color:var(--mut);margin:0 0 8px;font-size:.95rem}.c .m{margin:8px 0 0}.c .m span{color:var(--am);font-weight:600}
+.c ul{margin:10px 0 0;padding-left:18px}.c li{margin:2px 0}
+.vazio{border:1px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mut)}
+.vazio strong{display:block;color:var(--tx);font:600 1.3rem Sora,sans-serif;margin-bottom:6px}
+.bt{display:inline-block;background:var(--am);color:var(--am-tx);font-weight:600;text-decoration:none;border-radius:10px;padding:12px 18px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:.9rem}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)}dialog img{width:100%;border-radius:12px}dialog::backdrop{background:#000d}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <span class="chip">INEMA · Expresso 2027</span>
+  <h1>Quem embarcou no <b>Expresso 2027</b></h1>
+  <p class="lead">A viagem de cada membro pela comunidade INEMA, do primeiro dia até 2027. Aqui aparece quem pediu para estar no mural: o certificado, a cidade e o que construiu com IA.</p>
+  <p class="conta" id="conta" aria-live="polite"></p>
+</div></header>
+<main class="w">
+  <div class="grade" id="grade"></div>
+  <div class="vazio" id="vazio" hidden><strong>O trem está saindo da estação</strong>Os primeiros certificados aprovados aparecem aqui em breve.<br><a class="bt" href="https://inema.pro">Conhecer o INEMA</a></div>
+</main>
+<footer><div class="w">Cada membro escolheu o que mostrar. Quer sair do mural? Fale com a equipe do INEMA pelo grupo. · <a href="https://inema.pro">inema.pro</a></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+(() => {
+  const SB = 'https://uemcbtrfvucwguibgljf.supabase.co', ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlbWNidHJmdnVjd2d1aWJnbGpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzMzQ3ODAsImV4cCI6MjA4MDkxMDc4MH0.FlTw_a81xQKTyej0rK8yMuWy4LhEVA3rWdexzb2Tz1U';
+  const $ = s => document.querySelector(s), el = (t, c, tx) => { const e = document.createElement(t); if (c) e.className = c; if (tx) e.textContent = tx; return e; };
+  const seguro = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+  const zoom = $('#zoom');
+  zoom.addEventListener('click', () => zoom.close());
+  fetch(SB + '/rest/v1/rpc/expresso_mural', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(lista => {
+      if (!lista.length) { $('#vazio').hidden = false; return; }
+      $('#conta').textContent = lista.length === 1 ? '1 membro no mural' : lista.length + ' membros no mural';
+      for (const p of lista) {
+        const c = el('article', 'c');
+        const img = el('img'); img.loading = 'lazy'; img.alt = 'Certificado do Expresso 2027 de ' + p.nome;
+        img.src = SB + '/storage/v1/object/public/trem2026/' + encodeURIComponent(p.id) + '.jpg';
+        img.onerror = () => img.remove();
+        img.onclick = () => { zoom.querySelector('img').src = img.src; zoom.querySelector('img').alt = img.alt; zoom.showModal(); };
+        c.append(img);
+        const i = el('div', 'i'); i.append(el('h2', '', p.nome));
+        const loc = [p.cidade, p.prof].filter(Boolean).join(' · '); if (loc) i.append(el('p', 'l', loc));
+        if (p.meta) { const m = el('p', 'm'); m.append(el('span', '', 'Meta para 2027: '), document.createTextNode(p.meta)); i.append(m); }
+        const pj = (p.projetos || []).filter(x => x && x.nome);
+        if (pj.length) {
+          i.append(el('p', 'm', 'O que construiu:')); const ul = el('ul');
+          for (const x of pj) { const li = el('li'); const u = x.link && seguro(x.link);
+            if (u) { const a = el('a', '', x.nome); a.href = u; a.rel = 'nofollow noopener ugc'; a.target = '_blank'; li.append(a); } else li.textContent = x.nome;
+            ul.append(li); }
+          i.append(ul);
+        }
+        c.append(i); $('#grade').append(c);
+      }
+    })
+    .catch(() => { $('#vazio').hidden = false; $('#vazio strong').textContent = 'O mural não carregou agora'; });
+})();
+</script>
+</body>
+</html>
